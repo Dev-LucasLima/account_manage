@@ -8,6 +8,8 @@ import 'package:account_manager/domain/models/client.dart';
 // Aqui estamos usando o segundo caso, ou seja, definindo um modelo / contrato
 abstract class ClientRepository {
 
+  Client criarCliente(Client newClient);
+
   List<Client> buscarTodos();
 
 }

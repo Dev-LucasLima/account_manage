@@ -5,6 +5,7 @@ class Client {
   String _nome;
   String _descricao;
   int _idade;
+  final int _id;
 
   // 1) parametros entre chaves, são chamados de nomeados
   // 2) quando estiver com required, quem chamar o contrutor/método, é obrigado a passar o valor
@@ -14,7 +15,8 @@ class Client {
   Client({
     required this._nome,
     required this._descricao, 
-    required this._idade
+    required this._idade,
+    required this._id
    });
 
   // Contrutor nomeados são usados para auxiliar no contexto onde a classe é usada.
@@ -23,11 +25,13 @@ class Client {
   Client.criar() :
     _nome = '', 
     _descricao = '',
-    _idade = 0;
+    _idade = 0,
+    _id = 0;
 
 
   String get getNome => _nome;
   String get getDescricao => _descricao;
+  int get id => _id;
   int get getIdade {
     return _idade;
   }
