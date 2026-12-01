@@ -11,4 +11,11 @@ class ClientController extends ChangeNotifier {
     return _repository.buscarTodos();
   }
 
+  bool excluirClient(int id) {
+    _repository.excluirCliente(id);
+    notifyListeners();
+
+    return true;
+  }
+
 }

@@ -12,4 +12,6 @@ abstract class ClientRepository {
 
   List<Client> buscarTodos();
 
+  bool excluirCliente(int id);
+
 }

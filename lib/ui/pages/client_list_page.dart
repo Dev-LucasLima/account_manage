@@ -11,21 +11,35 @@ class ClientListPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text('Lista de cliente')),
+
       body: ListenableBuilder(
         listenable: controller,
+
         builder: (context, child) {
           List<Client> clientList = controller.listarClientesSalvos();
 
-          return ListView.separated(
-            itemBuilder: (context, index) {
-              Client client = clientList[index];
+          return Padding(
+            padding: EdgeInsetsGeometry.all(10),
+            child: ListView.separated(
+              itemBuilder: (context, index) {
+                Client client = clientList[index];
 
-              return Text('Nome do cliente: ${client.getNome}');
-            },
-            separatorBuilder: (context, index) {
-              return Divider();
-            },
-            itemCount: clientList.length,
+                return Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text('Nome do cliente: ${client.getNome}'),
+                    ElevatedButton(
+                      onPressed: () => controller.excluirClient(client.id),
+                      child: Text('Excluir'),
+                    ),
+                  ],
+                );
+              },
+              separatorBuilder: (context, index) {
+                return Divider();
+              },
+              itemCount: clientList.length,
+            ),
           );
         },
       ),

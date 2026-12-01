@@ -45,6 +45,12 @@ class ClientRepositoryImpl extends BancoDeDados implements ClientRepository {
     return cliente;
   }
 
+  @override
+  bool excluirCliente(int id) {
+    clientTable.remove(id);
+    return true;
+  }
+
 
 
 }
